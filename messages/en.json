@@ -1,0 +1,12 @@
+{
+  "Site": {
+    "skip": "Skip to content",
+    "language": "Language",
+    "light": "Switch to light mode",
+    "dark": "Switch to dark mode",
+    "notFound": "Page not found",
+    "home": "Back to home",
+    "updated": "Last updated",
+    "footer": "Footer navigation"
+  }
+}

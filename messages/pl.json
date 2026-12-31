@@ -1,0 +1,12 @@
+{
+  "Site": {
+    "skip": "Przejdź do treści",
+    "language": "Język",
+    "light": "Włącz jasny motyw",
+    "dark": "Włącz ciemny motyw",
+    "notFound": "Nie znaleziono strony",
+    "home": "Wróć na stronę główną",
+    "updated": "Ostatnia aktualizacja",
+    "footer": "Nawigacja w stopce"
+  }
+}

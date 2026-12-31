@@ -1,0 +1,65 @@
+{
+  "name": "personal-website",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "dotenv -e .env.local -- sh -c 'next dev --hostname 0.0.0.0 --port 3000 --experimental-https --experimental-https-cert \"$DEV_HTTPS_CERT\" --experimental-https-key \"$DEV_HTTPS_KEY\"'",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:isr": "vitest run --config vitest.integration.config.ts tests/integration/isr/",
+    "test:netlify": "vitest run --config vitest.integration.config.ts tests/integration/netlify/",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:browser": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:rehearsal": "vitest run --config vitest.integration.config.ts tests/integration/rehearsal/",
+    "test:controller": "node --test tests/integration/controller.test.mjs",
+    "test:admin": "node --test tests/integration/admin.test.mjs",
+    "test:local": "node tests/local.mjs"
+  },
+  "dependencies": {
+    "@storyblok/react": "^8.1.2",
+    "clsx": "^2.1.1",
+    "cms-isr-cache-runtime": "https://github.com/northrickle/cms-isr-cache-runtime/releases/download/v0.1.0/cms-isr-cache-runtime-0.1.0.tgz",
+    "lucide-react": "^1.75.0",
+    "next": "16.5.3",
+    "next-intl": "^4.16.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "prettier": "^3.9.10",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "storyblok": "^4.23.5",
+    "tsx": "^4.19.2",
+    "typescript": "^6.0.3",
+    "@netlify/dev": "5.3.0",
+    "@netlify/edge-functions": "^5.1.1",
+    "@playwright/test": "^1.64.1",
+    "@tailwindcss/turbopack": "^4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "babel-plugin-react-compiler": "1.0.0",
+    "deno": "2.9.10",
+    "dotenv-cli": "^11.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3",
+    "eslint-plugin-better-tailwindcss": "^4.9.1",
+    "server-only": "^0.0.1",
+    "tailwindcss": "^4",
+    "vitest": "^5.0.5"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "allowScripts": {
+    "deno@2.9.10": true,
+    "esbuild@0.28.1": true,
+    "esbuild@0.28.2": true,
+    "unrs-resolver@1.12.2": true
+  }
+}

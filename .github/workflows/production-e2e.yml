@@ -1,0 +1,38 @@
+name: Production cache revalidation
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-e2e
+  cancel-in-progress: false
+
+jobs:
+  lifecycle:
+    if: github.ref == 'refs/heads/main'
+    environment: production-e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Prepare sandboxed Chromium
+        run: |
+          curl -qfsSL https://raw.githubusercontent.com/microsoft/playwright/v1.66.1/utils/docker/seccomp_profile.json -o /tmp/playwright-seccomp.json
+          echo 'cc3e61cabda6bbc1e53e54d27ba4d55a9d3be829b6dd1a596f4a7b31b1cc7849  /tmp/playwright-seccomp.json' | sha256sum --check
+          docker build -t production-browser tests/e2e/production/browser
+      - name: Verify sandboxed Chromium starts
+        run: node tests/e2e/production/controller/browser.mjs --smoke-test
+      - name: Verify the publication lifecycle
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          STORYBLOK_SPACE_ID: ${{ secrets.STORYBLOK_SPACE_ID }}
+          STORYBLOK_E2E_TOKEN: ${{ secrets.STORYBLOK_E2E_TOKEN }}
+        run: node tests/e2e/production/controller/browser.mjs

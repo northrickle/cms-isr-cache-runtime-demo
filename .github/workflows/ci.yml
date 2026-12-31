@@ -1,0 +1,66 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    uses: ./.github/workflows/run-check.yml
+    with:
+      command: |
+        npm ci
+        npm run format:check
+        npm run lint
+        npm run typecheck
+        npx tsc --ignoreConfig --types node --noEmit --module nodenext --target es2022 --strict --skipLibCheck --allowImportingTsExtensions tests/e2e/production/browser/*.ts
+
+  unit:
+    uses: ./.github/workflows/run-check.yml
+    with:
+      command: |
+        npm ci
+        npm test
+
+  controller:
+    uses: ./.github/workflows/run-check.yml
+    with:
+      command: npm run test:controller
+
+  admin:
+    uses: ./.github/workflows/run-check.yml
+    with:
+      command: npm run test:admin
+
+  browser:
+    uses: ./.github/workflows/run-check.yml
+    with:
+      command: |
+        npm ci
+        npx playwright install --with-deps chromium
+        npm run test:browser
+
+  isr:
+    uses: ./.github/workflows/run-check.yml
+    with:
+      command: |
+        npm ci
+        npm run test:isr
+
+  netlify:
+    uses: ./.github/workflows/run-check.yml
+    with:
+      command: |
+        npm ci
+        npm run test:netlify
+
+  rehearsal:
+    uses: ./.github/workflows/run-check.yml
+    with:
+      command: |
+        npm ci
+        npx playwright install --with-deps chromium
+        npm run test:rehearsal

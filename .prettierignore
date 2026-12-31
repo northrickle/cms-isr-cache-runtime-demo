@@ -1,0 +1,20 @@
+# External CMS exports and generated files retain their original formatting.
+.storyblok/
+package-lock.json
+
+# Framework-managed instructions and build artifacts.
+AGENTS.md
+**/AGENTS.md
+**/node_modules/
+**/.next/
+**/out/
+**/build/
+**/coverage/
+**/*.tsbuildinfo
+**/next-env.d.ts
+
+.local/
+.netlify/
+test-results/
+playwright-report/
+**/package-lock.json
